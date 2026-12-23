@@ -2,11 +2,11 @@
 
 Plain static site: HTML, CSS and JavaScript. No build step, no dependencies.
 
-- Pages: `index`, `about`, `research`, `workshops`, `programs`, `art`, `404`
+- Pages: `index`, `about`, `what-we-do`, `what-we-can-do`, `404`
 - `assets/style.css`: all styling
-- `assets/main.js`: shared behaviour, home, about, workshops, programs
-- `assets/research.js`, `assets/studio.js`: the Research drawings and the Art studio
-- `work.html` and `support.html` only redirect from the first draft. They can be deleted.
+- `assets/main.js`: click a photo to enlarge it.
+- No other JavaScript.
+- `programs`, `workshops`, `art`, `research`, `work` and `support` only redirect, so old links keep working.
 
 ## Preview
 Double-click `preview.bat`, or use Live Server in VS Code.
