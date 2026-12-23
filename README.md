@@ -2,11 +2,11 @@
 
 Plain static site: HTML, CSS and JavaScript. No build step, no dependencies.
 
-- Pages: `index`, `about`, `what-we-do`, `what-we-can-do`, `404`
+- Pages: `index`, `about`, `what-we-do`, `inspire`, `404`
 - `assets/style.css`: all styling
 - `assets/main.js`: click a photo to enlarge it.
-- No other JavaScript.
-- `programs`, `workshops`, `art`, `research`, `work` and `support` only redirect, so old links keep working.
+- `assets/slides.js`: previous and next on Inspire.
+- `programs`, `workshops`, `art`, `research`, `work`, `support` and `what-we-can-do` only redirect, so old links keep working.
 
 ## Preview
 Double-click `preview.bat`, or use Live Server in VS Code.
