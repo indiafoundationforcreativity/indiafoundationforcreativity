@@ -89,6 +89,33 @@ dialog{margin:auto;border:0;background:none;max-width:94vw;max-height:94vh;overf
 dialog::backdrop{background:rgba(255,255,255,.95)}
 dialog img{max-height:82vh;max-width:92vw;width:auto;margin:0 auto 1rem}
 
+.btn.quiet{background:#fff;color:#000}.btn.quiet:hover{background:#000;color:#fff}
+
+/* enquiry window */
+.enquiry{width:min(34rem,calc(100vw - 2rem));max-height:calc(100dvh - 2rem);overflow:auto;text-align:left;background:#fff;color:var(--ink);border:1px solid var(--rule);border-radius:calc(var(--round) + 6px);padding:clamp(1.4rem,3vw,2.5rem);box-shadow:0 30px 80px -30px rgba(0,0,0,.35);transition:opacity .35s,translate .45s cubic-bezier(.2,.8,.2,1),overlay .35s allow-discrete,display .35s allow-discrete;opacity:0;translate:0 28px}
+.enquiry[open]{opacity:1;translate:0 0}
+@starting-style{.enquiry[open]{opacity:0;translate:0 28px}}
+.enquiry::backdrop{background:rgba(255,255,255,.82)}
+.enquiry label{display:block;margin-top:1.25rem;color:#000}
+.enquiry input,.enquiry textarea{display:block;width:100%;margin-top:.4rem;font:inherit;color:#000;background:#fff;border:1px solid #8b9198;border-radius:12px;padding:.65rem .9rem}
+.enquiry textarea{resize:vertical}.enquiry ::placeholder{color:#6b7280}
+.enquiry :is(input,textarea):focus{outline:2px solid #000;outline-offset:1px}
+.note{margin-top:1rem;font-size:1rem}.enquiry .row{margin-top:1.4rem}.sent h2{margin-bottom:1rem}
+
+/* moving between pages: the header holds still, its underline glides, the page rises in */
+@view-transition{navigation:auto}
+.site{view-transition-name:header}
+nav a[aria-current]{border-color:transparent;position:relative}
+nav a[aria-current]::after{content:"";position:absolute;inset:auto 0 -1px;height:1px;background:#000;view-transition-name:underline}
+::view-transition-group(underline){z-index:2;animation-duration:.55s;animation-timing-function:cubic-bezier(.3,.8,.2,1)}
+::view-transition-group(header){z-index:1}
+::view-transition-old(header){display:none}::view-transition-new(header){animation:none}
+::view-transition-old(root){animation:leave .2s ease-in both}
+::view-transition-new(root){animation:arrive .7s .18s cubic-bezier(.2,.8,.2,1) both}
+@keyframes leave{to{opacity:0;transform:translateY(-24px)}}
+@keyframes arrive{from{opacity:0;transform:translateY(56px)}}
+@supports not (view-transition-name:none){main{animation:arrive .6s cubic-bezier(.2,.8,.2,1) both}}
+
 @media(max-width:900px){
  .two{grid-template-columns:minmax(0,1fr)}
  .wall{grid-template-columns:repeat(5,1fr)}
@@ -109,4 +136,4 @@ dialog img{max-height:82vh;max-width:92vw;width:auto;margin:0 auto 1rem}
  .photos button:only-child,.photos button:first-child:nth-last-child(odd){grid-column:1/-1}
  .photos button:only-child img{aspect-ratio:auto}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(prefers-reduced-motion:reduce){*,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}}

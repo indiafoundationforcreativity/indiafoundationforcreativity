@@ -6,13 +6,13 @@ Plain static site: HTML, CSS and JavaScript. No build step, no dependencies.
 - `assets/style.css`: all styling
 - `assets/main.js`: click a photo to enlarge it.
 - `assets/slides.js`: previous and next on Inspire.
+- `assets/enquiry.js`: the enquiry window on Inspire. It opens an email to info@opolis.in; nothing is stored.
 - `programs`, `workshops`, `art`, `research`, `work`, `support` and `what-we-can-do` only redirect, so old links keep working.
 
 ## Preview
 Double-click `preview.bat`, or use Live Server in VS Code.
 
 ## Before launch
-- Confirm consent for every photo showing children, and for the names signed on the portraits.
 - `assets/logo.svg` was traced from a screenshot. Replace it with the original artwork if you have it.
 - Once the domain is known, make the `og:image` addresses absolute so link previews work.
 
