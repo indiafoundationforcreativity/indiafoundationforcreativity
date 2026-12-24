@@ -1,4 +1,10 @@
 /* The art studio: crayons, plus two themes from the Art Exploration Challenge that draw themselves */
+(() => {
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const PAINT = ['#c8281e', '#1f55a8', '#f0b400', '#2c8a3d', '#7a3d9c', '#e2559a', '#e8731a'];
+
 const cv = $('.studio canvas'), c = cv.getContext('2d', { willReadFrequently: true });
 let colour = PAINT[4], tool = 'flower', last = null, queue = [], undo = [], used = false;
 const d = Math.min(devicePixelRatio || 1, 2);
@@ -46,13 +52,14 @@ const save = () => { finish(); undo.push(c.getImageData(0, 0, cv.width, cv.heigh
 const at = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
 const wax = () => colour === '#ffffff' ? 16 : 7;
 cv.addEventListener('pointerdown', e => {
-  if (e.button) return; save(); used = true; const p = at(e);
-  if (tool === 'crayon') { cv.setPointerCapture(e.pointerId); last = p; crayon([...p, ...p, colour, wax()]); } else grow((tool === 'flower' ? flower : person)(...p));
+  if (e.button || tool !== 'crayon') return; save(); used = true; const p = at(e);
+  cv.setPointerCapture(e.pointerId); last = p; crayon([...p, ...p, colour, wax()]);
 });
+cv.addEventListener('click', e => { if (tool === 'crayon') return; save(); used = true; grow((tool === 'flower' ? flower : person)(...at(e))); });
 cv.addEventListener('pointermove', e => { if (!last) return; (e.getCoalescedEvents?.() || [e]).forEach(v => { const p = at(v); crayon([...last, ...p, colour, wax()]); last = p; }); });
 ['pointerup', 'pointercancel'].forEach(n => cv.addEventListener(n, () => last = null));
 const group = (sel, fn) => { const all = $$(sel); all.forEach(b => b.addEventListener('click', () => { fn(b); all.forEach(o => o.setAttribute('aria-pressed', o === b)); })); };
-group('.dot', b => { colour = b.dataset.c; if (colour === '#ffffff') $('[data-tool=crayon]').click(); }); group('[data-tool]', b => tool = b.dataset.tool);
+group('.dot', b => { colour = b.dataset.c; if (colour === '#ffffff') $('[data-tool=crayon]').click(); }); group('[data-tool]', b => { tool = b.dataset.tool; cv.style.touchAction = tool === 'crayon' ? 'none' : 'pan-y'; });
 $('#undo').addEventListener('click', () => { queue = []; const u = undo.pop(); if (u) c.putImageData(u, 0, 0); });
 $('#clear').addEventListener('click', () => { save(); paper(); });
 $('#save').addEventListener('click', () => { finish(); const a = document.createElement('a'); a.download = 'my-ifc-artwork.png'; a.href = cv.toDataURL(); a.click(); });
@@ -60,3 +67,4 @@ size(); new ResizeObserver(size).observe(cv);
 // A few flowers are already growing when the paper scrolls into view
 new IntersectionObserver((es, ob) => { if (!es[0].isIntersecting) return; ob.disconnect(); if (used) return; used = true; const w = cv.clientWidth, h = cv.clientHeight, was = colour;
   [[.14, .5, 0], [.3, .3, 5], [.84, .42, 4]].forEach(([x, y, k], i) => setTimeout(() => { const now = colour; colour = PAINT[k]; grow(flower(w * x, h * y)); colour = now; }, i * 450)); }, { threshold: .4 }).observe(cv);
+})();

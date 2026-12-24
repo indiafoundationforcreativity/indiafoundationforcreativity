@@ -6,6 +6,7 @@ Plain static site: HTML, CSS and JavaScript. No build step, no dependencies.
 - `assets/style.css`: all styling
 - `assets/main.js`: click a photo to enlarge it.
 - `assets/slides.js`: previous and next on Inspire.
+- `assets/studio.js`: the drawing paper on Inspire. `assets/research.js`: the moving lines below it.
 - `assets/enquiry.js`: the enquiry window on Inspire. It opens an email to info@opolis.in; nothing is stored.
 - `programs`, `workshops`, `art`, `research`, `work`, `support` and `what-we-can-do` only redirect, so old links keep working.
 
