@@ -1,8 +1,8 @@
 /* The enquiry window, for Donate (footer) and the Inspire buttons.
-   FormSubmit (https://formsubmit.co) delivers the message to the address below. The very first message
-   makes FormSubmit email that address an activation link; nothing arrives until someone there clicks it.
+   Web3Forms (https://web3forms.com) delivers the message to the address its access key was made for,
+   info@opolis.in. The key is meant to be public. To change the address, make a new key there.
    If sending fails, the visitor is offered Gmail or their own email app instead. */
-const TO = 'info@opolis.in';
+const TO = 'info@opolis.in', KEY = 'a50bf4c6-efd2-4db6-a1aa-2bb6df9560b2';
 const win = document.querySelector('.enquiry'), form = win.querySelector('form'), field = form.elements;
 const button = win.querySelector('#send');
 let subjectLine = '', preset = '';
@@ -23,12 +23,13 @@ form.addEventListener('submit', async e => {
   button.disabled = true; button.textContent = 'Sending';
   let ok = false;
   try {
-    const answer = await fetch(`https://formsubmit.co/ajax/${TO}`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: AbortSignal.timeout(20000),
-      body: JSON.stringify({ _subject: subjectLine, _replyto: email, _template: 'table', _honey: field._honey.value, name, email, message })
+    const answer = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: AbortSignal.timeout(15000),
+      body: JSON.stringify({ access_key: KEY, subject: subjectLine, from_name: 'IFC website', replyto: email, botcheck: field._honey.value ? true : undefined, name, email, message })
     });
-    ok = answer.ok && String((await answer.json()).success) === 'true';
-  } catch { }
+    const reply = await answer.json(); ok = answer.ok && reply.success === true;
+    if (!ok) console.warn('Web3Forms:', answer.status, reply.message || reply.body?.message);
+  } catch (error) { console.warn('Web3Forms:', error.message); }
   button.disabled = false; button.textContent = 'Send';
   if (ok) { field.message.value = ''; preset = ''; }
   face(ok ? 'sent' : 'failed'); win.querySelector(ok ? '.sent button' : '.failed a').focus();
