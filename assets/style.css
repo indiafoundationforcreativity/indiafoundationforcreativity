@@ -77,9 +77,6 @@ p+.say{margin-top:2rem}
 .mind{align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr)}#draw .when{max-width:none}.mind h2+p{margin-top:1.25rem}
 .mind canvas{display:block;width:100%;height:clamp(18rem,min(46vw,72svh),90rem);touch-action:pan-y;cursor:crosshair}
 
-.give{display:flex;flex-wrap:wrap;gap:1.5rem 3rem;align-items:center;justify-content:space-between;padding-block:clamp(2rem,3vw,3rem)}
-.give p{margin-top:.6rem;max-width:none;text-wrap:pretty}.give .btn{padding:.7rem 1.8rem}
-
 /* what we do */
 .events{padding-block:clamp(1.75rem,2.6vw,2.75rem)}
 .events h1+h2{margin-top:clamp(1rem,1.6vw,1.6rem);font-size:var(--h3)}
@@ -131,7 +128,7 @@ dialog img{max-height:82vh;max-width:92vw;width:auto;margin:0 auto 1rem}
 .enquiry input,.enquiry textarea{display:block;width:100%;margin-top:.4rem;font:inherit;color:#000;background:#fff;border:1px solid #8b9198;border-radius:12px;padding:.65rem .9rem}
 .enquiry textarea{resize:vertical}.enquiry ::placeholder{color:#6b7280}
 .enquiry :is(input,textarea):focus{outline:2px solid #000;outline-offset:1px}
-.note{margin-top:1rem;font-size:1rem}.enquiry .row{margin-top:1.4rem}.sent h2{margin-bottom:1rem}
+.note{margin-top:1rem;font-size:1rem}.enquiry .row{margin-top:1.4rem}:is(.sent,.failed) h2{margin-bottom:1rem}.trap{position:absolute!important;left:-9999px;width:1px!important}
 
 /* moving between pages: the header holds still, its underline glides, the page rises in */
 @view-transition{navigation:auto}

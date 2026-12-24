@@ -7,7 +7,7 @@ Plain static site: HTML, CSS and JavaScript. No build step, no dependencies.
 - `assets/main.js`: What we do. Opens an event from its card, and enlarges photos.
 - `assets/slides.js`: previous and next on Inspire.
 - `assets/studio.js`: the drawing paper on Inspire. `assets/research.js`: the moving lines below it.
-- `assets/enquiry.js`: the enquiry window on Inspire. It opens an email to info@opolis.in; nothing is stored.
+- `assets/enquiry.js`: the enquiry window, for Donate in the footer and the buttons on Inspire. FormSubmit delivers each message to info@opolis.in. **Send one test from the live site first and click the activation link that arrives there**; nothing is delivered before that.
 - `programs`, `workshops`, `art`, `research`, `work`, `support` and `what-we-can-do` only redirect, so old links keep working.
 
 ## Preview

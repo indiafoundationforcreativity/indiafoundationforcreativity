@@ -46,8 +46,6 @@
 <div><h2>Your idea</h2><p class="lead">A room, a skill or a free Sunday is enough to begin.</p>
 <p class="row"><a class="btn" data-idea="Your idea" href="mailto:info@opolis.in?subject=An%20idea%20for%20IFC">Tell us your idea</a></p></div></li>
 </ul></section>
-<section class="pad rule give" id="donate"><div><h2>Support creativity</h2><p>Help us bring art to more children, in cities and in villages. Your support is invaluable to us.</p></div>
-<a class="btn" data-idea="Donate" data-subject="Interest in donating to IFC" data-message="I would like to donate to India Foundation for Creativity. Please tell me how I can contribute." href="mailto:info@opolis.in?subject=Interest%20in%20donating%20to%20IFC&amp;body=I%20would%20like%20to%20donate%20to%20India%20Foundation%20for%20Creativity.%20Please%20tell%20me%20how%20I%20can%20contribute.">Donate</a></section>
 <section class="pad rule" id="draw"><h2>Art exploration</h2><p class="when">Art is not about staying inside the lines but about drawing new ones. This paper is yours.</p>
 <div class="bar tools"><div class="row" role="group" aria-label="What to draw"><button type="button" class="btn quiet" data-tool="flower" aria-pressed="true">Magical flowers</button><button type="button" class="btn quiet" data-tool="person" aria-pressed="false">My favorite person</button><button type="button" class="btn quiet" data-tool="crayon" aria-pressed="false">Free crayon</button></div>
 <div class="row" role="group" aria-label="Crayons"><button type="button" class="dot" style="--c:#7a3d9c" data-c="#7a3d9c" aria-label="Purple" title="Purple" aria-pressed="true"></button><button type="button" class="dot" style="--c:#c8281e" data-c="#c8281e" aria-label="Red" title="Red" aria-pressed="false"></button><button type="button" class="dot" style="--c:#e8731a" data-c="#e8731a" aria-label="Orange" title="Orange" aria-pressed="false"></button><button type="button" class="dot" style="--c:#f0b400" data-c="#f0b400" aria-label="Yellow" title="Yellow" aria-pressed="false"></button><button type="button" class="dot" style="--c:#2c8a3d" data-c="#2c8a3d" aria-label="Green" title="Green" aria-pressed="false"></button><button type="button" class="dot" style="--c:#1f55a8" data-c="#1f55a8" aria-label="Blue" title="Blue" aria-pressed="false"></button><button type="button" class="dot" style="--c:#e2559a" data-c="#e2559a" aria-label="Pink" title="Pink" aria-pressed="false"></button><button type="button" class="dot" style="--c:#212529" data-c="#212529" aria-label="Black" title="Black" aria-pressed="false"></button><button type="button" class="dot" style="--c:#ffffff" data-c="#ffffff" aria-label="White, for rubbing out" title="White, for rubbing out" aria-pressed="false"></button></div></div>
@@ -59,20 +57,25 @@
 <div><h3>Mumbai</h3><address>201, Sebastian Classic, Sunder Nagar, Lane No. 3, Kalina, Mumbai 400098</address></div>
 <div><h3>Pune</h3><address>56/1-2, Ground floor, B-wing, Sharmila Apt, Jagdishnagar, Aundh, Pune 411007</address></div>
 <div><h3>Contact</h3><p><a href="mailto:info@opolis.in">info@opolis.in</a><br><a href="tel:+912265023105">022-6502 3105</a><br><a href="https://www.instagram.com/indiafoundationforcreativity">Instagram</a>, <a href="https://www.facebook.com/share/1FtPLBSnSA/">Facebook</a></p></div>
-<div><p>The foundation intends to work in rural areas with this mission. Your support is invaluable to us!</p></div>
+<div><p>The foundation intends to work in rural areas with this mission. Your support is invaluable to us!</p>
+<p class="row"><a class="btn" id="donate" data-idea="Donate" data-subject="Interest in donating to IFC" data-message="I would like to donate to India Foundation for Creativity. Please tell me how I can contribute." href="mailto:info@opolis.in?subject=Interest%20in%20donating%20to%20IFC">Donate</a></p></div>
 </div></footer>
 <dialog class="enquiry" aria-labelledby="idea"><form method="dialog">
 <div class="ask"><p class="kick">Enquiry</p><h2 id="idea">Your idea</h2>
 <label>Your name<input name="name" autocomplete="name" required></label>
-<label>Message<textarea name="message" rows="5" required placeholder="Tell us who you are, where you are, and what you have in mind."></textarea></label>
-<p class="note">Your message goes to info@opolis.in from your own email.</p>
-<div class="row"><button class="btn" value="send">Send</button><button type="button" class="btn quiet" data-close>Close</button></div></div>
-<div class="sent" hidden><h2>Almost there</h2><p>Your message is ready in your email app. Press send there and it will reach us.</p>
-<p>Nothing opened? <a id="gmail" target="_blank" rel="noopener">Send it with Gmail</a> or write to <a href="mailto:info@opolis.in">info@opolis.in</a>.</p>
-<div class="row"><button type="button" class="btn" data-close>Done</button><button type="button" class="btn quiet" data-back>Edit message</button></div></div>
+<label>Your email<input name="email" type="email" autocomplete="email" required></label>
+<label>Message<textarea name="message" rows="4" required placeholder="Tell us who you are, where you are, and what you have in mind."></textarea></label>
+<input class="trap" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="note">Your message goes to info@opolis.in. It is delivered by FormSubmit, an outside mail service.</p>
+<div class="row"><button class="btn" id="send" value="send">Send</button><button type="button" class="btn quiet" data-close>Close</button></div></div>
+<div class="sent" role="status" hidden><h2>Thank you</h2><p>Your message has been sent to India Foundation for Creativity. We will write back to you by email.</p>
+<div class="row"><button type="button" class="btn" data-close>Done</button></div></div>
+<div class="failed" role="alert" hidden><h2>Not sent yet</h2><p>We could not send your message from here. Your text is safe. Please send it one of these ways:</p>
+<p><a id="gmail" target="_blank" rel="noopener">Send with Gmail</a><br><a id="mail">Send with your email app</a><br>Or write to info@opolis.in</p>
+<div class="row"><button type="button" class="btn" data-back>Try again</button><button type="button" class="btn quiet" data-close>Close</button></div></div>
 </form></dialog>
-<script src="assets/slides.js"></script>
 <script src="assets/enquiry.js"></script>
+<script src="assets/slides.js"></script>
 <script src="assets/studio.js"></script>
 <script src="assets/research.js"></script>
 </body>
