@@ -77,12 +77,15 @@ p+.say{margin-top:2rem}
 .mind{align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr)}#draw .when{max-width:none}.mind h2+p{margin-top:1.25rem}
 .mind canvas{display:block;width:100%;height:clamp(18rem,min(46vw,72svh),90rem);touch-action:pan-y;cursor:crosshair}
 
+.give{display:flex;flex-wrap:wrap;gap:1.5rem 3rem;align-items:center;justify-content:space-between;padding-block:clamp(2rem,3vw,3rem)}
+.give p{margin-top:.6rem;max-width:none;text-wrap:pretty}.give .btn{padding:.7rem 1.8rem}
+
 /* what we do */
 #kids{background:#f8f9fc;margin-top:clamp(2rem,3.5vw,3.5rem)}
 #events{padding-top:0}#events .event:first-child{border-top:0;margin-top:0}
 .top{padding-bottom:0}
 .event{border-top:1px solid var(--rule);margin-top:clamp(2rem,3.5vw,3.5rem);padding-top:clamp(2rem,3.5vw,3.5rem)}
-.photos{display:flex;gap:12px;margin-top:2rem;max-width:calc(var(--s)*26rem)}
+.photos{display:flex;gap:12px;margin-top:2rem;max-width:calc(var(--s)*var(--h,26rem))}
 .photos button{border-radius:var(--round);flex:var(--a) 1 0;min-width:0;border:0;padding:0;background:none;cursor:zoom-in}
 .photos img{width:100%}
 .edition{border-top:1px solid var(--rule);margin-top:2.5rem;padding-top:2.5rem;scroll-margin-top:var(--head)}
@@ -147,6 +150,7 @@ nav a[aria-current]::after{content:"";position:absolute;inset:auto 0 -1px;height
  .photos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
  .photos img{aspect-ratio:1;object-fit:cover;height:auto}
  .photos button:only-child,.photos button:first-child:nth-last-child(odd){grid-column:1/-1}
+ .photos button:first-child:nth-last-child(odd) img{aspect-ratio:max(var(--a),1)}
  .photos button:only-child img{aspect-ratio:auto}
 }
 @media(prefers-reduced-motion:reduce){*,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}}
