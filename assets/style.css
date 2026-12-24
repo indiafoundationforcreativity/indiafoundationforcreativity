@@ -70,12 +70,12 @@ p+.say{margin-top:2rem}
 #draw{padding-top:clamp(2rem,2.6vw,2.75rem)}
 .bar .row{margin-top:0}.tools{margin-block:1.75rem 1.25rem}
 .studio{border:1px solid var(--rule);border-radius:var(--round);background:#fff;overflow:hidden;margin-bottom:1.1rem}
-.studio canvas{display:block;width:100%;height:clamp(18rem,62svh,46rem);touch-action:pan-y;cursor:crosshair}
+.studio canvas{display:block;width:100%;height:clamp(20rem,68svh,90rem);touch-action:pan-y;cursor:crosshair}
 .dot{width:2.5rem;height:2.5rem;border-radius:50%;border:1px solid rgba(0,0,0,.25);background:var(--c);cursor:pointer;transition:transform .2s}
 .tools .row:last-child{gap:.75rem;align-items:center}
 .dot[aria-pressed=true]{transform:scale(1.08);outline:2px solid #000;outline-offset:3px}
-.mind{align-items:center;grid-template-columns:minmax(0,5fr) minmax(0,8fr)}.mind h2+p{margin-top:1.25rem}
-.mind canvas{display:block;width:100%;height:clamp(18rem,34vw,38rem);touch-action:pan-y;cursor:crosshair}
+.mind{align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr)}#draw .when{max-width:none}.mind h2+p{margin-top:1.25rem}
+.mind canvas{display:block;width:100%;height:clamp(18rem,min(46vw,72svh),90rem);touch-action:pan-y;cursor:crosshair}
 
 /* what we do */
 #kids{background:#f8f9fc;margin-top:clamp(2rem,3.5vw,3.5rem)}

@@ -24,14 +24,14 @@ function stage(cv, draw) {
 
 // Lines at rest until something catches the eye
 stage($('#q1'), (c, s, t) => {
-  const n = 30, R = Math.min(s.w, s.h) * .62, wave = calm ? 0 : t * .004;
+  const n = 30, R = Math.min(s.w, s.h) * .62, wave = calm ? 0 : t * .004, z = Math.max(1, s.h / 420);
   for (let i = 0; i < n; i++) {
-    const y0 = s.h * (.05 + .9 * i / (n - 1)), g = c.createRadialGradient(s.x, s.y, 0, s.x, s.y, R), col = PAINT[i % PAINT.length];
+    const y0 = s.h * (.14 + .72 * i / (n - 1)), g = c.createRadialGradient(s.x, s.y, 0, s.x, s.y, R), col = PAINT[i % PAINT.length];
     g.addColorStop(0, col); g.addColorStop(.55, col); g.addColorStop(1, '#212529');
-    c.strokeStyle = g; const near = Math.exp(-Math.pow((y0 - s.y) / (R * .5), 2)); c.lineWidth = 1.1 + near * 3.2; c.beginPath();
+    c.strokeStyle = g; const near = Math.exp(-Math.pow((y0 - s.y) / (R * .5), 2)); c.lineWidth = (1.1 + near * 3.2) * z; c.beginPath();
     for (let x = 0; x <= s.w; x += 6) {
       const d = Math.hypot(x - s.x, y0 - s.y), k = Math.exp(-(d * d) / (R * R * .22));
-      const y = y0 + k * (Math.sin(d * .055 - wave) * 20 + (y0 - s.y) * .45);
+      const y = y0 + k * (Math.sin(d * .055 / z - wave) * 20 * z + (y0 - s.y) * .45);
       x ? c.lineTo(x, y) : c.moveTo(x, y);
     }
     c.stroke();

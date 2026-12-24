@@ -8,15 +8,18 @@ const PAINT = ['#c8281e', '#1f55a8', '#f0b400', '#2c8a3d', '#7a3d9c', '#e2559a',
 const cv = $('.studio canvas'), c = cv.getContext('2d', { willReadFrequently: true });
 let colour = PAINT[4], tool = 'flower', last = null, queue = [], undo = [], used = false;
 const d = Math.min(devicePixelRatio || 1, 2);
+let U = 1; // drawing scale
+const wide = () => cv.clientWidth / U, high = () => cv.clientHeight / U;
 const paper = () => { c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = '#fff'; c.fillRect(0, 0, cv.width, cv.height); };
 function size() {
   const w = Math.round(cv.clientWidth * d), h = Math.round(cv.clientHeight * d); if (w === cv.width && h === cv.height) return;
   const keep = document.createElement('canvas'); keep.width = cv.width; keep.height = cv.height; if (used) keep.getContext('2d').drawImage(cv, 0, 0);
-  cv.width = w; cv.height = h; paper(); if (used) c.drawImage(keep, 0, 0); undo = [];
+  const was = U; U = clamp(Math.min(cv.clientWidth / 900, cv.clientHeight / 330), 1, 3); const k = U / was;
+  cv.width = w; cv.height = h; paper(); if (used) c.drawImage(keep, 0, h - keep.height * k, keep.width * k, keep.height * k); undo = [];
 }
 // Waxy grain: scattered flecks along a segment
 function crayon([x0, y0, x1, y1, col, r]) {
-  c.setTransform(d, 0, 0, d, 0, 0); c.fillStyle = col; const n = Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 2.5) || 1, m = Math.ceil(r * 2.4);
+  c.setTransform(d * U, 0, 0, d * U, 0, 0); c.fillStyle = col; const n = Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 2.5) || 1, m = Math.ceil(r * 2.4);
   for (let s = 0; s <= n; s++) for (let k = 0; k < m; k++) { const a = Math.random() * 6.283, q = Math.sqrt(Math.random()) * r; c.fillRect(x0 + (x1 - x0) * s / n + Math.cos(a) * q, y0 + (y1 - y0) * s / n + Math.sin(a) * q, 1.4, 1.4); }
 }
 const rand = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.floor(Math.random() * a.length)];
@@ -26,7 +29,7 @@ const blob = (x, y, rx, ry, n = 26, w = .05) => Array.from({ length: n + 2 }, (_
 const fill = (x, y, rx, ry, rot, col, r, gap) => { const out = [], C = Math.cos(rot), S = Math.sin(rot); let flip = 1; for (let u = -rx; u <= rx; u += gap) { const h = ry * Math.sqrt(Math.max(0, 1 - u * u / rx / rx)) * flip; out.push([x + u * C - h * S, y + u * S + h * C]); flip *= -1; } return poly(out, col, r); };
 
 function flower(x, y) {
-  const h = cv.clientHeight, z = rand(.75, 1.25) * clamp(cv.clientWidth / 900, .6, 1), bend = rand(-50, 50), stem = [];
+  const h = high(), z = rand(.75, 1.25) * clamp(wide() / 900, .6, 1), bend = rand(-50, 50), stem = [];
   for (let i = 0; i <= 26; i++) { const t = i / 26; stem.push([x + Math.sin(t * 3.1) * bend * (1 - t * .1) * (1 - t) * 1.5, h + (y - h) * t]); }
   const green = pick(['#2c8a3d', '#1f6f5c', '#5a9a2f', '#1f55a8']), out = poly(stem, green, 3.6);
   [9, 15].forEach((k, i) => { const [lx, ly] = stem[k], s = i ? 1 : -1; if (h - y > 130) out.push(...fill(lx + s * 24 * z, ly - 9, 24 * z, 9 * z, -s * .45, green, 3, 5)); });
@@ -35,7 +38,7 @@ function flower(x, y) {
   out.push(...fill(x, y, R * .42, R * .42, .6, colour === '#f0b400' ? '#c8281e' : '#f0b400', 4, 5)); return out;
 }
 function person(x, y) {
-  const z = rand(.8, 1.2) * clamp(cv.clientWidth / 900, .6, 1), rx = 62 * z, ry = rand(70, 92) * z, skin = pick(['#f0b98a', '#c98a5b', '#8a5a3a', '#e8a070', colour]), hair = pick(['#212529', '#5a3420', colour, '#7a3d9c']), ink = '#212529';
+  const z = rand(.8, 1.2) * clamp(wide() / 900, .6, 1), rx = 62 * z, ry = rand(70, 92) * z, skin = pick(['#f0b98a', '#c98a5b', '#8a5a3a', '#e8a070', colour]), hair = pick(['#212529', '#5a3420', colour, '#7a3d9c']), ink = '#212529';
   const out = fill(x, y, rx, ry, rand(-.2, .2), skin, 5, 6);
   out.push(...poly(blob(x, y, rx, ry), ink, 2.2));
   const style = Math.random(); for (let i = 0; i < 24; i++) { const a = -3.05 + i / 23 * 2.95, l = style < .4 ? rand(12, 24) : 10, x0 = x + Math.cos(a) * rx, y0 = y + Math.sin(a) * ry; out.push([x0, y0, x0 + Math.cos(a) * l * z, style > .75 && Math.abs(Math.cos(a)) > .7 ? y0 + rand(70, 100) * z : y0 + Math.sin(a) * l * z, hair, 5]); }
@@ -49,7 +52,7 @@ const run = () => { raf = 0; queue = queue.filter(q => { q.splice(0, calm ? q.le
 const grow = list => { list.total = list.length; queue.push(list); if (!raf) raf = requestAnimationFrame(run); };
 const finish = () => { queue.forEach(q => q.forEach(crayon)); queue = []; };
 const save = () => { finish(); undo.push(c.getImageData(0, 0, cv.width, cv.height)); if (undo.length > 8) undo.shift(); };
-const at = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+const at = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / U, (e.clientY - r.top) / U]; };
 const wax = () => colour === '#ffffff' ? 16 : 7;
 cv.addEventListener('pointerdown', e => {
   if (e.button || tool !== 'crayon') return; save(); used = true; const p = at(e);
@@ -65,6 +68,6 @@ $('#clear').addEventListener('click', () => { save(); paper(); });
 $('#save').addEventListener('click', () => { finish(); const a = document.createElement('a'); a.download = 'my-ifc-artwork.png'; a.href = cv.toDataURL(); a.click(); });
 size(); new ResizeObserver(size).observe(cv);
 // A few flowers are already growing when the paper scrolls into view
-new IntersectionObserver((es, ob) => { if (!es[0].isIntersecting) return; ob.disconnect(); if (used) return; used = true; const w = cv.clientWidth, h = cv.clientHeight, was = colour;
+new IntersectionObserver((es, ob) => { if (!es[0].isIntersecting) return; ob.disconnect(); if (used) return; used = true; const w = wide(), h = high();
   [[.14, .5, 0], [.3, .3, 5], [.84, .42, 4]].forEach(([x, y, k], i) => setTimeout(() => { const now = colour; colour = PAINT[k]; grow(flower(w * x, h * y)); colour = now; }, i * 450)); }, { threshold: .4 }).observe(cv);
 })();
