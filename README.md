@@ -4,7 +4,7 @@ Plain static site: HTML, CSS and JavaScript. No build step, no dependencies.
 
 - Pages: `index`, `about`, `what-we-do`, `inspire`, `404`
 - `assets/style.css`: all styling
-- `assets/main.js`: click a photo to enlarge it.
+- `assets/main.js`: What we do. Opens an event from its card, and enlarges photos.
 - `assets/slides.js`: previous and next on Inspire.
 - `assets/studio.js`: the drawing paper on Inspire. `assets/research.js`: the moving lines below it.
 - `assets/enquiry.js`: the enquiry window on Inspire. It opens an email to info@opolis.in; nothing is stored.
